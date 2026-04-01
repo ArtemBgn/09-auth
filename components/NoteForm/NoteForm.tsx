@@ -4,7 +4,7 @@ import type { NoteCreate, NoteTag } from '@/types/note';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { createNote } from '@/lib/api';
+import { createNote } from '@/lib/api/clientApi';
 import { useNoteDraftStore } from '@/lib/store/noteStore';
 import css from './NoteForm.module.css';
 
@@ -34,6 +34,7 @@ export default function NoteForm() {
   const handleMutation = (note: NoteCreate) => {
     mutation.mutate(note);
   };
+
   const { draft, setDraft, clearDraft } = useNoteDraftStore();
 
   const handleChange = (

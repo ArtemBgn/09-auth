@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { fetchNotes } from '@/lib/api';
+import { fetchNotes } from '@/lib/api/clientApi';
 import NoteList from '@/components/NoteList/NoteList';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import Pagination from '@/components/Pagination/Pagination';
@@ -17,11 +17,10 @@ type NotesClientProps = {
 
 export default function NotesClient({ tag }: NotesClientProps) {
   const [currentPage, setCurrentPage] = useState<number>(1);
-  // const [modalIsOpen, setModalIsOpen] = useState<boolean>(false);
   const [query, setQuery] = useState<string>('');
 
   const { data } = useQuery({
-    queryKey: ['notes', currentPage, query, tag],
+    queryKey: ['notes', currentPage, query, tag ?? ''],
     queryFn: () => fetchNotes(query, currentPage, tag),
     placeholderData: keepPreviousData,
     refetchOnMount: false,
@@ -34,14 +33,6 @@ export default function NotesClient({ tag }: NotesClientProps) {
     },
     500,
   );
-
-  // const onClose = () => {
-  //   setModalIsOpen(false);
-  // };
-
-  // const openModal = () => {
-  //   setModalIsOpen(true);
-  // };
 
   const totalPages = data?.totalPages ?? 1;
 
@@ -59,15 +50,7 @@ export default function NotesClient({ tag }: NotesClientProps) {
         <Link className={css.button} href={'/notes/action/create'}>
           Create note +
         </Link>
-        {/* <button className={css.button} onClick={openModal}>
-          Create note +
-        </button> */}
       </header>
-      {/* {modalIsOpen && (
-        <Modal onClose={onClose}>
-          <NoteForm onClose={onClose} />
-        </Modal>
-      )} */}
       {data?.notes && data.notes.length > 0 && <NoteList notes={data.notes} />}
     </div>
   );
